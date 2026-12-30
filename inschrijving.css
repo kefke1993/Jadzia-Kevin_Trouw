@@ -153,7 +153,7 @@
 
 .radio-title {
   display: block;
-  font-size: 2rem;
+  font-size: clamp(1.2rem, 4vw, 2rem);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -483,19 +483,54 @@ body.inschrijving .btn-secondary { border-color: #d3d7c7;
   color: var(--bordaux); }
 body.inschrijving .btn-secondary:hover { border-color: var(--bordaux); background: var(--bordaux); color: #fffdf8; }
 
+@media (max-width: 900px) {
+  body.inschrijving .rsvp-layout {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  body.inschrijving .rsvp-intro {
+    padding: 26px;
+  }
+}
+
 @media (max-width: 640px) {
-  .invitation-hero { min-height: min(660px, 150vw); border-radius: 8px; }
-  .hero-copy { width: min(92%, 520px); padding: 34px 20px; }
-  .hero-copy h1 { font-size: clamp(2.8rem, 10vw, 4.2rem); }
-  .hero-date { letter-spacing: .23em; }
-  .hero-side-note { color: #f3e8dc; }
-  .story-section, .dresscode-section, .rsvp-banner { border-radius: 8px; }
-  body.inschrijving .rsvp-layout { gap: 14px; }
-  body.inschrijving .rsvp-intro { min-height: 360px; border-radius: 6px; }
-  body.inschrijving .rsvp-card { padding: 30px 24px; }
-  body.inschrijving .rsvp-card::before { inset: 7px; }
-  .hero-frame { border-radius: 18px 18px 12px 12px; }
-  body.inschrijving .rsvp-card { border-radius: 6px; }
+  body.inschrijving .compact-header {
+    width: calc(100% - 36px);
+    min-height: 68px;
+  }
+
+  body.inschrijving .rsvp-layout {
+    width: calc(100% - 28px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  body.inschrijving .rsvp-intro {
+    min-height: 340px;
+    padding: 24px;
+  }
+
+  body.inschrijving .rsvp-intro h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  body.inschrijving .rsvp-card {
+    padding: 30px 24px;
+  }
+
+  body.inschrijving .rsvp-card::before {
+    inset: 8px;
+  }
+
+  body.inschrijving .rsvp-footer {
+    width: calc(100% - 28px);
+  }
+
+  .gezinslid-header {
+    gap: 8px;
+  }
 }
 
 
@@ -522,6 +557,25 @@ body.inschrijving .radio-card {
 
 @media (max-width: 640px) {
   body.inschrijving .rsvp-card { border-radius: 26px 48px 20px 42px; }
+}
+
+@media (max-width: 380px) {
+  body.inschrijving .rsvp-card {
+    padding: 28px 18px;
+  }
+
+  .form-group > label {
+    font-size: 1.15rem;
+  }
+
+  .radio-card {
+    padding: 11px 10px;
+    gap: 8px;
+  }
+
+  .radio-desc {
+    font-size: 0.85rem;
+  }
 }
 input[type="radio"] {
   appearance: none;

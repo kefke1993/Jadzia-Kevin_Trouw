@@ -19,7 +19,7 @@
   --script: "Great Vibes", cursive;
   --body: "Montserrat", sans-serif;
   --bordaux: rgb(80, 13, 13);
-  --soft-pink
+  --soft-pink: var(--blush);
 }
 
 * {
@@ -79,8 +79,11 @@ input {
   border-bottom: 1px solid var(--line);
 }
 .brand-mark img {
-  width: 10dvb;
+  display: block;
+  width: clamp(44px, 6vw, 78px);
+  max-height: 56px;
   height: auto;
+  object-fit: contain;
 }
 .brand-mark {
   color: var(--ink);
@@ -210,6 +213,7 @@ input:focus-visible {
   .compact-header {
     width: calc(100% - 36px);
     min-height: 68px;
+    gap: 12px;
   }
 
   .site-nav {
@@ -438,6 +442,21 @@ input:focus-visible {
 
   .rsvp-footer {
     width: calc(100% - 28px);
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-mark img {
+    width: 44px;
+    max-height: 44px;
+  }
+
+  .compact-header .back-link {
+    max-width: calc(100% - 56px);
+    font-size: 0.53rem;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-align: right;
   }
 }
 

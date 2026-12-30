@@ -502,12 +502,6 @@
   background: #f4efea;
 }
 
-.story-section div.title {
-width: 50dvh;
-background-color: 50%;
-margin: auto;
-}
-
 .story-image-wrap {
   position: relative;
   grid-column: 9 / -1;
@@ -945,8 +939,77 @@ body::before {
   .timeline-dialog[open] { animation: none; }
 }
 
+/* Responsieve uitnodiging, verhaal en detailblokken. */
+@media (max-width: 900px) {
+  .hero-copy {
+    width: min(90%, 680px);
+  }
+
+  .detail-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .detail-item:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dresscode-section {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.7fr);
+    padding-right: 38px;
+    padding-left: 38px;
+  }
+}
+
 /* Mobiele story: foto rechtsboven, verhaal over de volle gridbreedte. */
 @media (max-width: 640px) {
+  .invitation-hero {
+    min-height: min(660px, 150vw);
+    margin-top: 14px;
+  }
+
+  .hero-copy {
+    width: min(94%, 520px);
+    padding: 34px 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    white-space: normal;
+  }
+
+  .hero-intro {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+  }
+
+  .hero-date {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-side-note {
+    top: 18px;
+    right: 18px;
+    font-size: 1.1rem;
+  }
+
+  .detail-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dresscode-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 31px 23px 15px;
+  }
+
+  .dresscode-art {
+    min-height: 140px;
+  }
+
   .story-section {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 14px 0;
@@ -964,6 +1027,76 @@ body::before {
     grid-column: 1 / -1;
     grid-row: 2;
     text-align: left;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-copy {
+    padding: 30px 16px;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.9rem;
+  }
+
+  .story-image-wrap {
+    grid-column: 4 / -1;
+    width: min(100%, 230px);
+  }
+
+  .story-content > p:not(.eyebrow) {
+    font-size: 1.05rem;
+    text-align: left;
+  }
+}
+
+/* Op gsm staat elke tijdlijnfoto boven de inhoud van hetzelfde moment. */
+@media (max-width: 640px) {
+  .Timelinn::before {
+    z-index: 0;
+    left: 12px;
+  }
+
+  .ceremonie,
+  .ceremonie:nth-child(even) {
+    min-height: 0;
+    padding-left: 42px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+  }
+
+  .ceremonie .event-photo-action,
+  .ceremonie:nth-child(even) .event-photo-action {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    aspect-ratio: 1.55;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ceremonie .event-photo-action .event-photo {
+    height: 100%;
+  }
+
+  .ceremonie .event-content,
+  .ceremonie:nth-child(odd) .event-content,
+  .ceremonie:nth-child(even) .event-content {
+    padding: 15px 3px 4px;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ceremonie .event-number,
+  .ceremonie:nth-child(even) .event-number {
+    top: 29px;
+    right: auto;
+    left: -30px;
+    width: 25px;
+    height: 25px;
+    transform: translate(-50%, -50%);
   }
 }
 
