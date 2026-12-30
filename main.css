@@ -1,0 +1,501 @@
+/* Gedeelde basis: kleurvariabelen, reset en onderdelen die in beide paginas terugkomen. */
+/* Kleuren, typografie en andere globale ontwerpvariabelen. */
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --paper-deep: #f0efe7;
+  --ink: #34362d;
+  --muted: #747668;
+  --text-muted: var(--muted);
+  --line: #dedfd5;
+  --olive: #717a5b;
+  --olive-dark: #596245;
+  --rust: #ae8980;
+  --rust-dark: #80625b;
+  --ochre: #b9a984;
+  --sage: #e8eadf;
+  --blush: #f1e2dc;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", cursive;
+  --body: "Montserrat", sans-serif;
+  --bordaux: rgb(80, 13, 13);
+  --soft-pink
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 7% 16%, rgba(225, 201, 190, .17), transparent 31rem),
+    radial-gradient(ellipse at 94% 77%, rgba(159, 168, 137, .12), transparent 34rem),
+    var(--paper);
+  content: "";
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--olive);
+}
+
+/* Header en navigatie van beide pagina's. */
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  width: min(100% - 64px, 1240px);
+  min-height: 78px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand-mark img {
+  width: 10dvb;
+  height: auto;
+}
+.brand-mark {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.brand-mark span {
+  padding: 0 2px;
+  color: var(--olive);
+  font-family: var(--script);
+  font-size: 1.25em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3.2vw, 48px);
+}
+
+.site-nav a,
+.back-link {
+  color: var(--ink);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.back-link:hover {
+  color: var(--rust-dark);
+}
+
+.site-nav .nav-rsvp {
+  padding: 10px 15px;
+  border: 1px solid var(--bordaux);
+  border-radius: 30px;
+  background: var(--soft-pink);
+  color: var(--bordaux);
+}
+
+.site-nav .nav-rsvp:hover {
+  border-color: var(--bordaux);
+  background: var(--bordaux);
+  color: #fffdf8;
+}
+
+.nav-rsvp span {
+  margin-left: 6px;
+  font-size: 0.8rem;
+}
+
+
+/* Gedeelde voettekst. */
+.site-footer {
+  padding: 27px 20px 38px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.footer-flourish {
+  color: var(--olive);
+  font-family: var(--display);
+  font-size: 2rem;
+}
+
+.footer-names {
+  margin: 2px 0 6px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+
+/* Zichtbare focus voor toetsenbordnavigatie. */
+.button:focus-visible,
+.site-nav a:focus-visible,
+.back-link:focus-visible,
+.detail-item:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+
+/* Aanpassingen voor tablets en smallere laptops. */
+@media (max-width: 900px) {
+  .home,
+  .site-header,
+  .compact-header {
+    width: calc(100% - 40px);
+  }
+
+  .invitation-hero {
+    min-height: 570px;
+  }
+
+  .rsvp-layout {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.28fr);
+  }
+
+  .rsvp-intro {
+    padding: 25px;
+  }
+
+  .rsvp-card {
+    padding: 30px 26px;
+  }
+}
+
+/* Mobiele opmaak. */
+@media (max-width: 640px) {
+  .site-header,
+  .compact-header {
+    width: calc(100% - 36px);
+    min-height: 68px;
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .site-nav a[href="#verhaal"],
+  .site-nav a[href="#dresscode"] {
+    display: none;
+  }
+
+  .site-nav .nav-rsvp {
+    padding: 9px 10px;
+  }
+
+  .home {
+    width: calc(100% - 28px);
+  }
+
+  .invitation-hero {
+    min-height: min(660px, 150vw);
+    margin-top: 14px;
+  }
+
+  .hero-photo {
+    object-position: 55% center;
+  }
+
+  .hero-frame {
+    inset: 10px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    padding: 35px 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.5rem, 10vw, 4.3rem);
+  }
+
+  .hero-date {
+    letter-spacing: 0.23em;
+  }
+
+  .hero-side-note {
+    top: 18px;
+    right: 22px;
+    font-size: 1.25rem;
+  }
+
+  .detail-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 0;
+  }
+
+  .detail-item {
+    min-height: 82px;
+    padding: 10px 5px;
+  }
+
+  .detail-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .detail-item:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-label {
+    font-size: 0.49rem;
+    letter-spacing: 0.13em;
+  }
+
+  .detail-value {
+    font-size: 0.94rem;
+  }
+
+  .day-section {
+    padding: 62px 0 56px;
+  }
+
+  .love-note {
+    margin: 24px 2px 0;
+    padding: 29px 18px 26px;
+  }
+
+  .love-note > p:not(.eyebrow) {
+    font-size: 1.1rem;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .Timelinn {
+    gap: 32px;
+    margin-left: 9px;
+  }
+
+  .Timelinn::before {
+    top: 5px;
+    bottom: 5px;
+    left: 12px;
+  }
+
+  .ceremonie,
+  .ceremonie:nth-child(even) {
+    min-height: 0;
+    padding-left: 42px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ceremonie .event-photo-action,
+  .ceremonie:nth-child(even) .event-photo-action {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.55;
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .event-photo-action .event-photo {
+    height: 100%;
+  }
+
+  .ceremonie .event-content,
+  .ceremonie:nth-child(odd) .event-content,
+  .ceremonie:nth-child(even) .event-content {
+    padding: 15px 3px 4px;
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .event-number,
+  .ceremonie:nth-child(even) .event-number {
+    top: 29px;
+    right: auto;
+    left: -30px;
+    width: 25px;
+    height: 25px;
+    transform: translate(-50%, -50%);
+  }
+
+  .event-date { font-size: 0.53rem; }
+  .title { font-size: 2rem; }
+  .info { margin-top: 7px; }
+  .sub-info { margin-top: 7px; font-size: 1rem; }
+
+  .story-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding: 28px 22px;
+  }
+
+  .story-image-wrap {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .story-photo {
+    aspect-ratio: 1.12;
+  }
+
+  .story-content {
+    text-align: left;
+  }
+
+  .dresscode-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 31px 23px 15px;
+  }
+
+  .dresscode-art {
+    min-height: 140px;
+  }
+
+  .dresscode-seal {
+    width: 106px;
+    height: 106px;
+    font-size: 0.84rem;
+  }
+
+  .botanical { width: 94px; height: 132px; }
+
+  .rsvp-banner {
+    margin: 20px 0 40px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .button-dark {
+    width: 100%;
+  }
+
+  .rsvp-layout {
+    width: calc(100% - 28px);
+    margin: 18px auto 35px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rsvp-intro {
+    min-height: 340px;
+    padding: 28px;
+  }
+
+  .rsvp-intro h1 {
+    max-width: 350px;
+    font-size: 3.5rem;
+  }
+
+  .rsvp-card {
+    padding: 30px 21px;
+  }
+
+  .rsvp-heading {
+    margin-bottom: 25px;
+  }
+
+  .rsvp-footer {
+    width: calc(100% - 28px);
+  }
+}
+
+/* Extra compacte telefoons. */
+@media (max-width: 380px) {
+  .brand-mark {
+    font-size: 1.28rem;
+  }
+
+  .site-nav {
+    gap: 10px;
+  }
+
+  .site-nav a {
+    font-size: 0.47rem;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-side-note {
+    display: none;
+  }
+
+  .autumn-color {
+    min-width: 65px;
+    padding: 0 7px;
+    font-size: 0.47rem;
+  }
+
+  .gezinslid-header {
+    flex-wrap: wrap;
+  }
+
+  .gezinslid-header input[type="text"] {
+    flex: 1 1 100%;
+  }
+
+  .btn-verwijder {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+}
+
+/* Respecteer de systeemvoorkeur voor minder beweging. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,969 @@
+/* INDEX.HTML - stijlen in dezelfde volgorde als de inhoud op de pagina. */
+/* Hoofduitnodiging: fotobanner en tekst in het midden. */
+.home {
+  width: min(100% - 64px, 1240px);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.invitation-hero {
+  position: relative;
+  display: grid;
+  min-height: min(680px, 72vw);
+  min-height: clamp(480px, 58vw, 680px);
+  margin: 28px 0 0;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #d7d2c4;
+  text-align: center;
+}
+
+.hero-photo,
+.rsvp-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo {
+  object-position: center 47%;
+  filter: saturate(0.68);
+}
+
+.invitation-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(114, 59, 49, 0.08), transparent 44%),
+    linear-gradient(180deg, rgba(47, 38, 35, 0.17), rgba(56, 38, 34, 0.54));
+  content: "";
+}
+
+.hero-frame {
+  position: absolute;
+  z-index: -1;
+  inset: 18px;
+  border: 1px solid rgba(255, 250, 239, 0.72);
+  pointer-events: none;
+}
+
+.hero-frame::before,
+.hero-frame::after {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-color: rgba(235, 219, 184, 0.8);
+  border-style: solid;
+  content: "";
+}
+
+.hero-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.hero-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.hero-copy {
+  width: min(780px, 90%);
+  padding: 50px 20px;
+  color: #fffaf0;
+}
+
+.eyebrow {
+  color: var(--olive);
+  font-size: 0.61rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.hero-copy .eyebrow {
+  color: #f3dfd1;
+}
+
+.hero-copy h1 {
+  margin: 14px 0 3px;
+  color: #fffaf0;
+  font-family: var(--script);
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.12;
+  text-shadow: 0 4px 24px rgba(37, 22, 19, 0.24);
+  white-space: nowrap;
+}
+
+.hero-copy h1 span,
+.footer-names span {
+  color: #d9c89e;
+  font-family: var(--script);
+  font-size: 0.82em;
+  font-weight: 400;
+}
+
+.hero-intro {
+  margin-top: 8px;
+  color: #f5eee0;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-style: italic;
+}
+
+.hero-date {
+  margin-top: 27px;
+  color: #fffaf0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+}
+
+.hero-place {
+  margin-top: 11px;
+  color: #f1dfbd;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 29px;
+  padding: 0 22px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-light {
+  border-color: rgba(255, 250, 239, 0.76);
+  background: rgba(42, 48, 34, 0.64);
+  color: #fffaf0;
+}
+
+.button-light:hover {
+  background: var(--olive-dark);
+}
+
+.hero-side-note {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  color: rgba(255, 239, 226, 0.92);
+  font-family: var(--script);
+  font-size: 1.6rem;
+  transform: rotate(7deg);
+  writing-mode: vertical-rl;
+}
+
+.hero-side-note::before {
+  margin-bottom: 10px;
+  content: "\2661";
+  font-family: var(--display);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.hero-frame::before,
+.hero-frame::after {
+  border-color: rgba(242, 220, 202, 0.88);
+}
+
+/* Persoonlijke boodschap onder de uitnodiging. */
+.love-note {
+  position: relative;
+  max-width: 720px;
+  margin: 36px auto 4px;
+  padding: 36px 36px 31px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.love-note::before,
+.love-note::after {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ochre);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.love-note::before { left: 0; }
+.love-note::after { right: 0; }
+
+.love-note-flourish {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--rust);
+  font-family: var(--display);
+  font-size: 1.8rem;
+}
+
+.love-note h2 {
+  margin-top: 7px;
+  color: var(--rust-dark);
+  font-family: var(--script);
+  font-size: clamp(2.7rem, 5vw, 3.8rem);
+  font-weight: 400;
+}
+
+.love-note > p:not(.eyebrow) {
+  max-width: 540px;
+  margin: 4px auto 0;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.love-note-heart {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  padding: 0 13px;
+  background: var(--paper);
+  color: var(--rust);
+  font-size: 0.9rem;
+  transform: translateX(-50%);
+}
+
+/* Korte praktische gegevens en kalenderlink. */
+.detail-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 27px 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-item {
+  display: flex;
+  min-width: 0;
+  min-height: 74px;
+  padding: 5px 16px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  text-decoration: none;
+}
+
+.detail-item:last-child {
+  border-right: 0;
+}
+
+.detail-icon {
+  margin-bottom: 5px;
+  color: var(--olive);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.detail-label {
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  margin-top: 5px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1rem;
+}
+
+.calendar-download {
+  transition: background 0.2s ease;
+}
+
+.calendar-download:hover {
+  background: rgba(100, 109, 77, 0.08);
+}
+
+/* Tijdlijn van de trouwdag. */
+.page-section {
+  margin: 0 auto;
+  scroll-margin-top: 35px;
+}
+
+.day-section {
+  padding: clamp(66px, 9vw, 112px) 0 78px;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.section-heading h2,
+.dresscode-copy h2,
+.rsvp-banner h2 {
+  margin-top: 5px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.section-heading > p:last-child {
+  margin-top: 9px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.Timelinn {
+  position: relative;
+  display: grid;
+  max-width: 1030px;
+  margin: 0 auto;
+  gap: 46px 0;
+}
+
+.Timelinn::before {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #c8b99a 6%, #c8b99a 94%, transparent);
+  content: "";
+}
+
+.ceremonie {
+  position: relative;
+  display: grid;
+  min-height: 235px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 76px;
+  min-width: 0;
+  text-align: left;
+}
+
+.ceremonie:nth-child(even) .event-photo-action {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ceremonie:nth-child(even) .event-content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ceremonie:nth-child(odd) .event-content {
+  grid-column: 2;
+}
+
+.event-content {
+  position: relative;
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.event-number {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: -38px;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid #c8b99a;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 7px var(--paper);
+  color: var(--rust);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  transform: translate(-50%, -50%);
+}
+
+.ceremonie:nth-child(even) .event-number {
+  right: -38px;
+  left: auto;
+  transform: translate(50%, -50%);
+}
+
+.event-photo-action {
+  display: block;
+  width: 100%;
+  height: 235px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.event-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #fffefa;
+  border-radius: 3px;
+  box-shadow: 0 12px 30px rgba(55, 58, 44, 0.1);
+  object-fit: cover;
+  filter: saturate(0.72);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.ceremonie:hover .event-photo {
+  filter: saturate(0.95);
+  transform: translateY(-3px);
+}
+
+
+.event-date {
+  margin-bottom: 5px;
+  color: var(--rust);
+  font-size: 0.57rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--rust-dark);
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.info {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 5px 0;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid #d7cdbb;
+  border-bottom: 1px solid #d7cdbb;
+  color: var(--olive-dark);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.info span { color: var(--ochre); }
+
+.sub-info {
+  margin-top: 9px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.06rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Verhaal en bijbehorende foto. */
+.story-section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px 24px;
+  padding: 55px clamp(35px, 8vw, 110px);
+  border: 1px solid #e0e1d7;
+  border-radius: 12px;
+  background: #f4efea;
+}
+
+.story-section div.title {
+width: 50dvh;
+background-color: 50%;
+margin: auto;
+}
+
+.story-image-wrap {
+  position: relative;
+  grid-column: 9 / -1;
+  grid-row: 1;
+  width: min(100%, 300px);
+  justify-self: end;
+  margin-bottom: 12px;
+  padding: 0 0 20px 20px;
+}
+
+.story-image-wrap::before {
+  position: absolute;
+  inset: 19px 0 0 0;
+  border: 1px solid #c9cbbb;
+  content: "";
+}
+
+.story-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.95;
+  object-fit: cover;
+  filter: saturate(0.72);
+  border-radius: 3px;
+}
+
+.image-caption {
+  position: absolute;
+  right: -12px;
+  bottom: 1px;
+  padding: 4px 11px;
+  background: #f0f1e9;
+  color: var(--rust-dark);
+  font-family: var(--script);
+  font-size: 1.35rem;
+  transform: rotate(-4deg);
+}
+
+.story-content {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  width: 100%;
+  color: var(--muted);
+  gap: 5%;
+}
+
+.story-title {
+  margin: 5px 0 15px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 400;
+}
+
+.story-content > p:not(.eyebrow) {
+  margin-top: 12px;
+  font-family: var(--display);
+  font-size: 1.17rem;
+  line-height: 1.65;
+  text-align: justify;
+  
+}
+
+.story-signature,
+.rsvp-signature {
+  display: block;
+  margin-top: 20px;
+  color: var(--olive);
+  font-family: var(--script);
+  font-size: 2rem;
+}
+
+.story-signature {
+  color: var(--rust-dark);
+  font-size: 2.2rem;
+  text-align: right;
+  margin: 5% 10% 0 0;
+}
+
+
+/* Dresscode, kleurstalen en botanische illustraties. */
+.dresscode-section {
+  display: grid;
+  min-height: 300px;
+  margin-top: 30px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.8fr);
+  align-items: center;
+  gap: 20px;
+  padding: 48px clamp(32px, 7vw, 90px);
+  overflow: hidden;
+  border: 1px solid #dfe1d6;
+  border-radius: 12px;
+  background: #eceee5;
+}
+
+.dresscode-copy h2 {
+  font-size: clamp(2.5rem, 4.2vw, 3.8rem);
+}
+
+.dresscode-copy > p:not(.eyebrow) {
+  max-width: 570px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.14rem;
+  line-height: 1.55;
+}
+
+.dresscode-copy .dresscode-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.autumn-colors {
+  display: flex;
+  margin-top: 23px;
+  flex-wrap: wrap;
+  gap: 9px;
+  list-style: none;
+}
+
+.autumn-color {
+  display: grid;
+  min-width: 70px;
+  min-height: 29px;
+  padding: 0 9px;
+  place-items: center;
+  border: 1px solid rgba(41, 43, 35, 0.1);
+  border-radius: 50px;
+  color: #fffaf0;
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.autumn-color-orange { background: #c89484; }
+.autumn-color-yellow { background: #b9a984; }
+.autumn-color-red { background: #717a5b; }
+.autumn-color-brown { background: #8a8170; }
+.autumn-color-sage { background: #aab19a; }
+
+.dresscode-art {
+  position: relative;
+  display: grid;
+  min-height: 215px;
+  place-items: center;
+  color: var(--olive);
+}
+
+.dresscode-seal {
+  display: grid;
+  width: 142px;
+  height: 142px;
+  place-items: center;
+  border: 1px solid rgba(113, 122, 91, 0.5);
+  border-radius: 50%;
+  color: var(--olive-dark);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+
+.botanical {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  width: 120px;
+  height: 165px;
+  color: var(--olive-dark);
+  opacity: 0.66;
+}
+
+.botanical svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: rgba(114, 122, 96, 0.15);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.botanical-one {
+  top: 0;
+  left: 3%;
+  transform: rotate(-12deg);
+}
+
+.botanical-two {
+  right: 3%;
+  bottom: 0;
+  transform: scaleX(-1) rotate(-12deg);
+}
+
+/* RSVP-oproep onderaan de hoofdpagina. */
+.rsvp-banner {
+  display: flex;
+  margin: 30px 0 60px;
+  padding: clamp(30px, 5vw, 54px) clamp(28px, 7vw, 90px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  border-radius: 12px;
+  background: #f4efea;
+  border: 1px solid var(--line);
+}
+
+.rsvp-banner h2 {
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+}
+
+.rsvp-banner > div > p:last-child {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.12rem;
+  font-style: italic;
+}
+
+.rsvp-banner .rsvp-deadline {
+  margin-top: 7px;
+  color: var(--rust);
+  font-family: var(--body);
+  font-size: 0.65rem;
+  font-style: normal;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.button-dark {
+  flex: 0 0 auto;
+  margin-top: 0;
+  border-radius: 30px;
+  background: var(--olive);
+  color: #fffaf0;
+}
+
+.button-dark:hover {
+  background: var(--olive-dark);
+}
+
+
+/* Warme kleurlaag voor de uitnodiging. */
+/* Warme trouwkleuren voor de uitnodiging; RSVP behoudt zijn eigen palette. */
+body {
+  --paper: #fbf6f2;
+  --paper-deep: #f0e5df;
+  --ink: #3e302d;
+  --muted: #796a63;
+  --line: #e6d7d0;
+  --olive: #9a6e68;
+  --olive-dark: #754d4d;
+  --rust: #b87978;
+  --rust-dark: #75494b;
+  --ochre: #c4a17f;
+  --sage: #eee3df;
+  --blush: #f3e0dc;
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 7% 16%, rgba(201, 145, 137, .16), transparent 31rem),
+    radial-gradient(ellipse at 94% 77%, rgba(195, 161, 127, .12), transparent 34rem),
+    var(--paper);
+}
+
+.brand-mark span, .footer-names span { color: var(--rust); }
+
+.invitation-hero {
+  min-height: clamp(500px, 58vw, 680px);
+  border: 1px solid #e6d7d0;
+  border-radius: 12px;
+  background: #eee2dc;
+  box-shadow: 0 20px 54px rgba(76, 48, 43, .12);
+}
+.hero-photo { filter: saturate(.58) sepia(.06) brightness(1.08); }
+.invitation-hero::before {
+  background: linear-gradient(180deg, rgba(63, 43, 40, .04), rgba(58, 38, 37, .31));
+}
+.hero-frame { inset: 14px; border-color: rgba(255, 253, 246, .72); border-radius: 7px; }
+.hero-frame::before, .hero-frame::after { border-color: rgba(239, 230, 207, .86); }
+.hero-copy {
+  width: min(730px, 88%);
+  padding: clamp(32px, 5vw, 58px) clamp(22px, 5vw, 64px);
+  border: 1px solid rgba(242, 226, 218, .92);
+  background: rgba(251, 246, 242, .88);
+  box-shadow: 0 16px 48px rgba(65, 43, 39, .12);
+  color: var(--ink);
+  backdrop-filter: blur(3px);
+}
+.hero-copy .eyebrow { color: var(--olive-dark); }
+.hero-copy h1 {
+  margin-top: 10px;
+  color: #3e302d;
+  font-family: var(--display);
+  font-size: clamp(3.3rem, 7vw, 6rem);
+  letter-spacing: .015em;
+  text-shadow: none;
+}
+.hero-copy h1 span { color: var(--olive); font-size: .92em; }
+.hero-intro { color: var(--rust-dark); }
+.hero-date { color: var(--olive-dark); }
+.hero-place { color: var(--muted); }
+.hero-side-note { color: var(--rust-dark); }
+.button-light {
+  border-color: var(--olive);
+  border-radius: 30px;
+  background: var(--olive);
+  color: #fffdf8;
+}
+.button-light:hover { background: var(--olive-dark); }
+
+.calendar-download:hover { background: rgba(113, 122, 91, .08); }
+.section-heading h2, .dresscode-copy h2, .rsvp-banner h2, .story-title { color: var(--ink); }
+.Timelinn::before { background: linear-gradient(180deg, transparent, #d8c0b7 7%, #d8c0b7 93%, transparent); }
+.event-number { border-color: #d8c0b7; color: var(--olive-dark); }
+.event-date { color: var(--olive-dark); }
+.info { border-color: #e2d2ca; color: var(--olive-dark); }
+.dresscode-copy .dresscode-lead { color: var(--ink); }
+.rsvp-banner .rsvp-deadline { color: var(--olive-dark); }
+.footer-flourish { color: var(--rust); }
+
+
+/* Tijdlijnvenster. */
+/* Tijdlijnknoppen en het bijbehorende detailvenster. */
+.event-more {
+  display: inline-flex;
+  margin-top: 13px;
+  padding: 5px 0;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-bottom: 1px solid #cdd1c2;
+  background: transparent;
+  color: var(--olive-dark);
+  cursor: pointer;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  transition: color .2s ease, border-color .2s ease;
+}
+.event-more:hover { border-color: var(--rust); color: var(--rust-dark); }
+.event-more span { font-size: .9rem; }
+.event-photo-action:focus-visible { outline: 2px solid var(--ochre); outline-offset: 4px; }
+
+.timeline-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(78vh, 620px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #dfe1d6;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(43, 47, 36, .2);
+}
+.timeline-dialog[open] { animation: timeline-dialog-in .2s ease-out; }
+.timeline-dialog::backdrop { background: rgba(47, 51, 41, .48); backdrop-filter: blur(3px); }
+.timeline-dialog-panel { position: relative; padding: clamp(30px, 6vw, 48px); }
+.timeline-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #dfe1d6;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--olive-dark);
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.timeline-dialog-close:hover { border-color: var(--olive); background: var(--sage); }
+.timeline-dialog-panel > .eyebrow { padding-right: 34px; color: var(--olive-dark); }
+.timeline-dialog-panel h2 {
+  margin-top: 7px;
+  color: var(--rust-dark);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 7vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.timeline-dialog-row {
+  display: flex;
+  margin-top: 16px;
+  padding: 12px 0;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+.timeline-dialog-label {
+  color: var(--olive-dark);
+  font-family: var(--body);
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.timeline-dialog-location[hidden] { display: none; }
+.timeline-dialog-copy {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+@keyframes timeline-dialog-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .event-more { font-size: .55rem; }
+  .event-photo-action { touch-action: manipulation; }
+  .timeline-dialog-panel { padding: 34px 25px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-dialog[open] { animation: none; }
+}
+
+/* Mobiele story: foto rechtsboven, verhaal over de volle gridbreedte. */
+@media (max-width: 640px) {
+  .story-section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px 0;
+    padding: 28px 22px;
+  }
+
+  .story-image-wrap {
+    grid-column: 5 / -1;
+    grid-row: 1;
+    width: min(100%, 260px);
+    margin: 0 0 10px auto;
+  }
+
+  .story-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+  }
+}
+
