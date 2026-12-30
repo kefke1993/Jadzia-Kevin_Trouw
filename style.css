@@ -17,6 +17,8 @@
   --display: "Cormorant Garamond", Georgia, serif;
   --script: "Great Vibes", cursive;
   --body: "Montserrat", sans-serif;
+  --bordaux: rgb(80, 13, 13);
+  --soft-pink
 }
 
 * {
@@ -75,7 +77,10 @@ input {
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
-
+.brand-mark img {
+  width: 10dvb;
+  height: auto;
+}
 .brand-mark {
   color: var(--ink);
   font-family: var(--display);
@@ -115,15 +120,15 @@ input {
 
 .site-nav .nav-rsvp {
   padding: 10px 15px;
-  border: 1px solid #cdd1c2;
+  border: 1px solid var(--bordaux);
   border-radius: 30px;
-  background: #f5f5ef;
-  color: var(--olive-dark);
+  background: var(--soft-pink);
+  color: var(--bordaux);
 }
 
 .site-nav .nav-rsvp:hover {
-  border-color: var(--olive);
-  background: var(--olive);
+  border-color: var(--bordaux);
+  background: var(--bordaux);
   color: #fffdf8;
 }
 
@@ -1015,11 +1020,13 @@ input {
 
 .radio-card {
   display: flex;
+  font-family: var(--script);
+  
   margin-bottom: 8px;
   padding: 12px 14px;
   align-items: center;
   gap: 12px;
-  border: 1px solid var(--line);
+  /* border: 1px solid var(--line); */
   background: #fffefa;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -1027,7 +1034,7 @@ input {
 
 .radio-card:hover,
 .radio-card:has(input:checked) {
-  border-color: var(--olive);
+  /* border-color: var(--olive); */
   background: #f0f0e7;
 }
 
@@ -1045,7 +1052,7 @@ input {
 
 .radio-title {
   display: block;
-  font-size: 0.8rem;
+  font-size: 2rem;
   font-weight: 500;
   line-height: 1.45;
 }
@@ -1064,7 +1071,7 @@ input {
   padding: 16px;
   border: 1px solid var(--line);
   border-left: 2px solid var(--ochre);
-  background: #f7f5ed;
+  background: var(--soft-pink);
 }
 
 .sub-label-info {
@@ -1165,7 +1172,7 @@ input[type="number"]:focus {
   padding: 10px;
   align-items: center;
   border: 1px solid #e1e2d8;
-  background: #f3f4ed;
+  background: var(--soft-pink);
 }
 
 .checkbox-card input[type="checkbox"] {
@@ -1208,9 +1215,9 @@ input[type="number"]:focus {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--btn-primary);
   border-radius: 2px;
-  background: var(--olive);
+  background: var(--bordaux);
   color: #fffaf0;
   cursor: pointer;
   font-size: 0.64rem;
@@ -1231,8 +1238,10 @@ input[type="number"]:focus {
 .btn-secondary:hover,
 .btn-nav-home:hover {
   transform: translateY(-1px);
-  border-color: var(--olive-dark);
-  background: var(--olive-dark);
+  border-color: var(--soft-pink);
+  background: var(--soft-pink);
+  color: var(--bordaux);
+  border: solid var(--bordaux) 1px;
 }
 
 .btn-primary:disabled {
@@ -1626,34 +1635,57 @@ input:focus-visible {
 }
 /* Gedeelde themalaag voor beide paginas. */
 
+/* Warme trouwkleuren voor de uitnodiging; RSVP behoudt zijn eigen palette. */
+body:not(.inschrijving) {
+  --paper: #fbf6f2;
+  --paper-deep: #f0e5df;
+  --ink: #3e302d;
+  --muted: #796a63;
+  --line: #e6d7d0;
+  --olive: #9a6e68;
+  --olive-dark: #754d4d;
+  --rust: #b87978;
+  --rust-dark: #75494b;
+  --ochre: #c4a17f;
+  --sage: #eee3df;
+  --blush: #f3e0dc;
+}
+
+body:not(.inschrijving)::before {
+  background:
+    radial-gradient(ellipse at 7% 16%, rgba(201, 145, 137, .16), transparent 31rem),
+    radial-gradient(ellipse at 94% 77%, rgba(195, 161, 127, .12), transparent 34rem),
+    var(--paper);
+}
+
 .brand-mark span, .footer-names span { color: var(--rust); }
 
 .invitation-hero {
   min-height: clamp(500px, 58vw, 680px);
-  border: 1px solid #d9d8cd;
+  border: 1px solid #e6d7d0;
   border-radius: 12px;
-  background: #e8e7dd;
-  box-shadow: 0 20px 54px rgba(60, 63, 48, .12);
+  background: #eee2dc;
+  box-shadow: 0 20px 54px rgba(76, 48, 43, .12);
 }
 .hero-photo { filter: saturate(.58) sepia(.06) brightness(1.08); }
 .invitation-hero::before {
-  background: linear-gradient(180deg, rgba(49, 54, 42, .06), rgba(40, 45, 35, .34));
+  background: linear-gradient(180deg, rgba(63, 43, 40, .04), rgba(58, 38, 37, .31));
 }
 .hero-frame { inset: 14px; border-color: rgba(255, 253, 246, .72); border-radius: 7px; }
 .hero-frame::before, .hero-frame::after { border-color: rgba(239, 230, 207, .86); }
 .hero-copy {
   width: min(730px, 88%);
   padding: clamp(32px, 5vw, 58px) clamp(22px, 5vw, 64px);
-  border: 1px solid rgba(238, 233, 219, .9);
-  background: rgba(251, 250, 246, .87);
-  box-shadow: 0 16px 48px rgba(48, 50, 40, .12);
+  border: 1px solid rgba(242, 226, 218, .92);
+  background: rgba(251, 246, 242, .88);
+  box-shadow: 0 16px 48px rgba(65, 43, 39, .12);
   color: var(--ink);
   backdrop-filter: blur(3px);
 }
 .hero-copy .eyebrow { color: var(--olive-dark); }
 .hero-copy h1 {
   margin-top: 10px;
-  color: #34362d;
+  color: #3e302d;
   font-family: var(--display);
   font-size: clamp(3.3rem, 7vw, 6rem);
   letter-spacing: .015em;
@@ -1674,10 +1706,10 @@ input:focus-visible {
 
 .calendar-download:hover { background: rgba(113, 122, 91, .08); }
 .section-heading h2, .dresscode-copy h2, .rsvp-banner h2, .story-title { color: var(--ink); }
-.Timelinn::before { background: linear-gradient(180deg, transparent, #c9cbbb 7%, #c9cbbb 93%, transparent); }
-.event-number { border-color: #c9cbbb; color: var(--olive-dark); }
+.Timelinn::before { background: linear-gradient(180deg, transparent, #d8c0b7 7%, #d8c0b7 93%, transparent); }
+.event-number { border-color: #d8c0b7; color: var(--olive-dark); }
 .event-date { color: var(--olive-dark); }
-.info { border-color: #d9d9cc; color: var(--olive-dark); }
+.info { border-color: #e2d2ca; color: var(--olive-dark); }
 .dresscode-copy .dresscode-lead { color: var(--ink); }
 .rsvp-banner .rsvp-deadline { color: var(--olive-dark); }
 .footer-flourish { color: var(--rust); }
@@ -1692,7 +1724,7 @@ body.inschrijving .rsvp-intro {
   box-shadow: 0 20px 48px rgba(55, 58, 44, .13);
 }
 body.inschrijving .rsvp-intro::after {
-  background: linear-gradient(180deg, rgba(48, 54, 42, .02) 5%, rgba(48, 54, 42, .74) 100%);
+  background: linear-gradient(180deg, rgba(48, 54, 42, .02) 5%, rgba(54, 42, 42, 0.74) 100%);
 }
 body.inschrijving .rsvp-photo { filter: saturate(.62) sepia(.06); }
 body.inschrijving .rsvp-intro-copy { position: relative; padding: 22px 0 0; }
@@ -1713,7 +1745,7 @@ body.inschrijving .rsvp-card {
   padding: clamp(30px, 4.5vw, 56px);
   border: 1px solid #e1e1d7;
   border-radius: 8px;
-  background: rgba(255, 254, 250, .96);
+  background: #f4efea;
   box-shadow: 0 18px 44px rgba(55, 58, 44, .07);
 }
 body.inschrijving .rsvp-card::before {
@@ -1725,12 +1757,15 @@ body.inschrijving .rsvp-card::before {
   pointer-events: none;
 }
 body.inschrijving .rsvp-card > * { position: relative; }
-body.inschrijving .heading-flourish { color: var(--rust); }
+body.inschrijving .heading-flourish { 
+  color: var(--bordaux); 
+  font-size: 3rem;
+}
 body.inschrijving .radio-card {
   padding: 14px 16px;
   border-color: #e0e1d7;
   border-radius: 2px;
-  background: #fffefa;
+  background: inherit;
   transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 body.inschrijving .radio-card:hover {
@@ -1739,11 +1774,11 @@ body.inschrijving .radio-card:hover {
   transform: translateY(-1px);
 }
 body.inschrijving .radio-card:has(input:checked) {
-  border-color: var(--olive);
-  background: #eef0e8;
-  box-shadow: inset 3px 0 var(--olive);
+  border-color: var(--rust);
+  background: rgb(244, 224, 224);
+  box-shadow: inset 3px 0 var(--rust-dark);
 }
-body.inschrijving .radio-title { color: #44332f; }
+body.inschrijving .radio-title { color: rgb(80, 13, 13); }
 body.inschrijving input[type="text"], body.inschrijving input[type="number"] {
   border-color: #dfe0d6;
   border-radius: 2px;
@@ -1754,8 +1789,9 @@ body.inschrijving input[type="text"]:focus, body.inschrijving input[type="number
   box-shadow: 0 0 0 3px rgba(113, 122, 91, .13);
 }
 body.inschrijving .btn-primary, body.inschrijving .btn-nav-home { border-radius: 30px; }
-body.inschrijving .btn-secondary { border-color: #d3d7c7; color: var(--olive-dark); }
-body.inschrijving .btn-secondary:hover { border-color: var(--olive); background: var(--olive); color: #fffdf8; }
+body.inschrijving .btn-secondary { border-color: #d3d7c7; 
+  color: var(--bordaux); }
+body.inschrijving .btn-secondary:hover { border-color: var(--bordaux); background: var(--bordaux); color: #fffdf8; }
 
 @media (max-width: 640px) {
   .invitation-hero { min-height: min(660px, 150vw); border-radius: 8px; }
@@ -1876,4 +1912,142 @@ body.inschrijving .btn-secondary:hover { border-color: var(--olive); background:
 }
 @media (prefers-reduced-motion: reduce) {
   .timeline-dialog[open] { animation: none; }
+}
+
+/* Romantische, handgemaakte vormen zonder het kleurenpalet te wijzigen. */
+body.inschrijving .invitation-hero {
+  border: 0;
+  border-radius: 48px 12px 64px 14px / 22px 36px 26px 42px;
+}
+
+body.inschrijving .hero-frame {
+  inset: 28px 25px 32px;
+  border: 1px solid rgba(255, 253, 246, .72);
+  border-radius: 42px 10px 54px 12px / 18px 30px 22px 36px;
+}
+
+body.inschrijving .hero-copy {
+  width: min(720px, 86%);
+  padding: clamp(48px, 7vw, 82px) clamp(38px, 7vw, 88px);
+  border: 0;
+  border-radius: 47% 53% 44% 56% / 15% 19% 13% 17%;
+  box-shadow: 0 15px 44px rgba(48, 50, 40, .08);
+}
+
+body.inschrijving .love-note {
+  max-width: 780px;
+  margin-top: 48px;
+  padding: 50px 62px 44px;
+  border: 0;
+  border-radius: 42% 58% 47% 53% / 12% 17% 12% 18%;
+  background: var(--paper-deep);
+}
+
+body.inschrijving .love-note::before,
+body.inschrijving .love-note::after {
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 0;
+  background: var(--paper-deep);
+  transform: rotate(45deg);
+}
+
+body.inschrijving .love-note::after { transform: rotate(45deg); }
+
+body.inschrijving .event-photo {
+  border: 9px solid #fffefa;
+  border-radius: 48% 52% 12px 12px / 20% 16% 12px 12px;
+  box-shadow: 0 15px 32px rgba(55, 58, 44, .12);
+  transform: rotate(-2.5deg);
+}
+
+body.inschrijving .ceremonie:nth-child(even) .event-photo {
+  border-radius: 52% 48% 12px 12px / 16% 20% 12px 12px;
+  transform: rotate(2.5deg);
+}
+body.inschrijving .ceremonie:hover .event-photo { transform: rotate(0) translateY(-3px); }
+
+body.inschrijving .story-section,
+body.inschrijving .dresscode-section,
+body.inschrijving .rsvp-banner {
+  border: 0;
+  border-radius: 44px 110px 34px 92px / 30px 42px 28px 48px;
+}
+
+body.inschrijving .story-image-wrap {
+  transform: rotate(-4deg);
+}
+
+body.inschrijving .story-photo {
+  border: 10px solid #fffefa;
+  border-radius: 59% 41% 14px 14px / 24% 18% 12px 12px;
+  box-shadow: 0 14px 30px rgba(55, 58, 44, .12);
+}
+
+body.inschrijving .dresscode-seal {
+  border-radius: 43% 57% 50% 50% / 53% 44% 56% 47%;
+  box-shadow: 0 9px 22px rgba(55, 58, 44, .1);
+  transform: rotate(-12deg);
+}
+
+body.inschrijving .button-light,
+body.inschrijving .site-nav .nav-rsvp {
+  border-radius: 50% 45% 44% 50% / 34% 44% 38% 42%;
+}
+
+body.inschrijving .hero-side-note { transform: rotate(11deg); }
+
+body.inschrijving .detail-strip {
+  border-bottom: 0;
+  border-radius: 32px;
+}
+
+body.inschrijving .detail-item { border-right-style: dotted; }
+body.inschrijving .detail-item:last-child { border-right: 0; }
+
+body.inschrijving .rsvp-banner {
+  padding: clamp(28px, 5vw, 52px);
+}
+
+body.inschrijving .rsvp-intro {
+  border-radius: 48px 12px 58px 14px;
+}
+
+body.inschrijving .rsvp-card {
+  border: 0;
+  border-radius: 42px 84px 30px 72px / 30px 40px 24px 44px;
+}
+
+body.inschrijving .rsvp-card::before {
+  inset: 14px;
+  border: 1px dashed rgba(190, 193, 176, .55);
+  border-radius: 34px 70px 23px 60px / 24px 34px 20px 38px;
+}
+
+body.inschrijving .radio-card {
+  border-radius: 22px 7px 25px 9px;
+}
+
+@media (max-width: 640px) {
+  body.inschrijving .invitation-hero { border-radius: 30px 8px 40px 10px; }
+  body.inschrijving .hero-frame { inset: 14px; }
+  body.inschrijving .hero-copy {
+    width: min(94%, 520px);
+    padding: 46px 24px;
+    border-radius: 44% 56% 43% 57% / 11% 15% 10% 15%;
+  }
+  body.inschrijving .love-note {
+    margin-top: 36px;
+    padding: 38px 26px 36px;
+    border-radius: 35% 65% 39% 61% / 10% 14% 10% 14%;
+  }
+  body.inschrijving .story-image-wrap { transform: rotate(-2deg); }
+  body.inschrijving .rsvp-card { border-radius: 26px 48px 20px 42px; }
+}
+input[type="radio"] {
+  appearance: none;
+}
+main.rsvp-layout {
+  color: rgb(80, 13, 13);
 }
